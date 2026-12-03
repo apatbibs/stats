@@ -18,7 +18,7 @@ The data of which I am analyzing for my final project is 62 processed electron p
 
 The MEPED instrument aboard the MetOp satellite contains 2 proton telescopes and 2 electron telescopes, each with 90-degree and 0-degree detectors. It has 6 proton channels and 3 electron channels (~ 25 keV to 2500 MeV), with the 6th proton channel being used to count relativistic electrons from instrument contamination. Each file represents one day of data collection, and by taking the mean of the electron counts in each channel for each file, we get an average for the entire day. From there, I can calculate the standard deviation of the data and find an appropriate conference interval and CI band for it. 
 
-Not only will I be analyzing the relationship between electron channel detections, I am also 
+
 
 
 
@@ -35,9 +35,19 @@ This plot depicts the processed data from the NOAA-19 (n19) instrument aboard th
 
 ## Description
 
+
+
 Explain what you want to quantify with statistical methods. Provide references to any equations used.
 
 You can use plain text for equations, e.g., y=mx+b, or LaTeX, e.g., $y=mx+b$.
+
+For my statistical analysis, I have set out to calculate the respective r-values, P-values, Confidence Intervals, and CI Bands for two specific cases: detecting correlation between neighboring electron channels of the 0 degree and 90 degree electron detectors and detecting correlation between mean electron precipitation and the mean deviation of horizontal magnetic field strength as depicted in the Disturbance Storm-Time index. For my r-value, I am using a Pearson correlation coefficient, the scale of which is from 0 to |r| = 1, to determine how well the data fits the best fit line. 
+From Devore, The P-value is stated to be the probability of obtaining a value of the test statistic at least as contradictory to H0 as the value calculated from the available sample, assuming that the null hypothesis is true. (p. 329) The null hypothesis is what we are trying to refute. 
+The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. An additional point of note that isn’t present on my plots is R2. Squaring the calculated r-value gives the percentage at which the variation of the data is linearly correlated. 
+
+
+<img width="468" height="264" alt="image" src="https://github.com/user-attachments/assets/f34dd034-5305-4403-bc29-6162ee800518" />
+
 
 ## Results
 
