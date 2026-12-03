@@ -45,10 +45,6 @@ For my statistical analysis, I have set out to calculate the respective r-values
 From Devore, The P-value is stated to be the probability of obtaining a value of the test statistic at least as contradictory to H0 as the value calculated from the available sample, assuming that the null hypothesis is true. (p. 329) The null hypothesis is what we are trying to refute. 
 The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. An additional point of note that isn’t present on my plots is R2. Squaring the calculated r-value gives the percentage at which the variation of the data is linearly correlated. 
 
-
-<img width="468" height="264" alt="image" src="https://github.com/user-attachments/assets/f34dd034-5305-4403-bc29-6162ee800518" />
-
-
 ## Results
 
 ![Electron Precipitation Means with Mean Geomagnetic Storm Intensity Plotted from Jan 1 to Jan 31 2014](project_IIII/project_IIIIa.png)
