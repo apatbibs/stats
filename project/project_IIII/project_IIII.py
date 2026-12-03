@@ -12,6 +12,7 @@ import sys
 import os
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 import netCDF4
 import glob
 import pandas as pd
@@ -65,9 +66,9 @@ for date, group in df.groupby('Day'):
     # plt.show()
 
 dst_means = np.array(list(daily_means.values()))
-
+time_date = np.array([str(d) for d in daily_means.keys()])
 print(dst_means)
-
+print(time_date)
 for itime in range(0, len(ifiles00)):
 
 #======================================EOCounts==================================
@@ -84,13 +85,13 @@ for itime in range(0, len(ifiles00)):
 
 #=======================================LShells==================================
     
-    lshell_index00, lshell_index90 = np.where(lshell00>5), np.where
-    lshell_index00 = np.array(lshell_index00)
+    # lshell_index00, lshell_index90 = np.where(lshell00>5), np.where
+    # lshell_index00 = np.array(lshell_index00)
     
-    lshell_index90 = np.where(lshell90>5)
-    lshell_index90 = np.array(lshell_index90)
-    time00_s = (time00)*3600
-    time90_s = (time90)*3600    
+    # lshell_index90 = np.where(lshell90>5)
+    # lshell_index90 = np.array(lshell_index90)
+    # time00_s = (time00)*3600
+    # time90_s = (time90)*3600    
 
 
 #==============================EOcount Void Data Sort============================
@@ -106,8 +107,8 @@ for itime in range(0, len(ifiles00)):
     hmlt3 = np.array(how_many_less_than3)
     hmlt4 = np.array(how_many_less_than4)
     
-    newtime1 = time00_s[hmlt1]
-    newtime2 = time00_s[hmlt2]
+    # newtime1 = time00_s[hmlt1]
+    # newtime2 = time00_s[hmlt2]
     
 
     EOcounts1_filtered00 = EOcounts_corrected00[hmlt1[:],0]
@@ -120,8 +121,12 @@ for itime in range(0, len(ifiles00)):
     EOcounts2_filtered90 = EOcounts_corrected90[hmlt2[:],1]
     EOcounts3_filtered90 = EOcounts_corrected90[hmlt3[:],2]
     EOcounts4_filtered90 = EOcounts_corrected90[hmlt4[:],3]
-    
-    
+     
+
+    print("Initial number of data points")
+    print(5400*8)
+    print("number of filtered data points:")
+    print(EOcounts1_filtered90.shape[1]+EOcounts2_filtered90.shape[1]+EOcounts3_filtered90.shape[1]+EOcounts4_filtered90.shape[1]+EOcounts1_filtered00.shape[1]+EOcounts2_filtered00.shape[1]+EOcounts3_filtered00.shape[1]+EOcounts4_filtered00.shape[1])
     #STATISTICS
     
 #Channel 1:
@@ -176,44 +181,54 @@ meanlist00_E2 = np.asarray(meanlist00_E2, dtype=float)
 #Compute daily average of Dst.
 # for plots: add p value, r, and confidence interval
 
+fig, axs = plt.subplots(3, 1, figsize=(8, 7), sharex=True)
 
-plt.scatter(n,meanlist00_E1,s=4,label = "E1")
-plt.scatter(n,meanlist00_E2,s=4,label = "E2")
-plt.scatter(n,meanlist00_E3,s=4,label = "E3")
-plt.scatter(n,meanlist00_E4,s=4,label = "E4")
-plt.plot(n, dst_means, lw = 1, c = 'k', label = "DST Means")
+
+axs[0].scatter(time_date,meanlist00_E1,s=4,label = "E1")
+axs[0].scatter(time_date,meanlist00_E2,s=4,label = "E2")
+axs[0].scatter(time_date,meanlist00_E3,s=4,label = "E3")
+axs[0].scatter(time_date,meanlist00_E4,s=4,label = "E4")
+
  
-plt.title('$0°$ Electron Precipitation Means over Time')
-plt.minorticks_on()
-plt.grid(which='major',linestyle='-',alpha=0.8)   
-plt.grid(which='minor',linestyle='--',alpha=0.5)
-plt.xlabel('Day')
-plt.ylabel('Mean EOCounts')
-plt.xlim(0.7, None) 
-plt.legend(loc="upper right", ncols=2)
+axs[0].set_title('0° Detector Electron Precipitation', fontsize=13)
+axs[0].set_ylabel('Mean Electron Detection Counts                                  ', fontsize=11)
+axs[0].legend(ncol=4, loc='upper right', framealpha=0.9)
+
+axs[1].scatter(time_date,meanlist90_E1,s=4,label = "E1")
+axs[1].scatter(time_date,meanlist90_E2,s=4,label = "E2")
+axs[1].scatter(time_date,meanlist90_E3,s=4,label = "E3")
+axs[1].scatter(time_date,meanlist90_E4,s=4,label = "E4")
+
+ 
+axs[1].set_title('90° Detector Electron Precipitation', fontsize=13)
+#  axs[1].legend(ncol=4, loc='upper right', framealpha=0.9)
+
+
+axs[2].plot(time_date, dst_means, lw = 1, c = 'k')
+axs[2].set_ylabel('DST Means (nT)', fontsize=11)
+axs[2].set_xlabel('Time', fontsize=11)
+axs[2].set_title('Corresponding DST Values', fontsize=13)
+
+for ax in axs:
+    ax.minorticks_on()
+    ax.grid(which='major', linestyle='-', linewidth=0.7, color='gray', alpha=0.6)
+    ax.grid(which='minor', linestyle='--', linewidth=0.5, color='gray', alpha=0.35)
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(nbins= 15))
+    ax.yaxis.set_major_locator(ticker.MaxNLocator(nbins= 10))
+    
+    # 2. Rotate the tick labels
+    ax.tick_params(axis='x', rotation=-45, labelrotation_mode="xtick")
+
+fig.suptitle(r"Mean Electron Precipitation Counts Over Time With Corresponding DST", fontsize=10)
+
+plt.tight_layout()
+
 plt.savefig("project_IIIIa.png")
+
+
 plt.show()
 
 
-#Add DST to these plots    
-
-
-plt.scatter(n,meanlist90_E1,s=4,label = "E1")
-plt.scatter(n,meanlist90_E2,s=4,label = "E2")
-plt.scatter(n,meanlist90_E3,s=4,label = "E3")
-plt.scatter(n,meanlist90_E4,s=4,label = "E4")
-plt.plot(n, dst_means, lw = 1, c = 'k', label = "DST Means")
-
-plt.title('$90°$ Electron Precipitation Means over Time')
-plt.minorticks_on()
-plt.grid(which='major',linestyle='-',alpha=0.8)
-plt.grid(which='minor',linestyle='--',alpha=0.5)
-plt.xlabel('Time')
-plt.ylabel('Mean EOCounts')
-plt.xlim(0.7, None) 
-plt.legend(loc="upper right", ncols=2)
-plt.savefig("project_IIIIb.png")
-plt.show()
 
 alpha = 0.05
 
@@ -287,7 +302,9 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
 
 fig.suptitle(r"$0^\circ$ and $90^\circ$ Channel Mean Correlation", fontsize=16)
 plt.tight_layout()
+plt.savefig("project_IIIIb.png")
 plt.show()
+
 
 
 fig, axs = plt.subplots(2, 2, figsize=(12, 10))
@@ -296,7 +313,7 @@ plots = [
     (axs[0, 0], meanlist00_E1, dst_means, r'$0^\circ$ Channel 1 Means vs DST Means', 'Channel 1', 'DST'),
     (axs[1, 0], meanlist00_E2, dst_means, r'$0^\circ$ Channel 2 Means vs DST Means', 'Channel 2', 'DST'),
     (axs[0, 1], meanlist00_E3, dst_means, r'$0^\circ$ Channel 3 Means vs DST Means', 'Channel 3', 'DST'),
-    (axs[1, 1], meanlist00_E4, dst_means, r'$0^\circ$ Channel 4 Means vs DST Means', 'Channel 2', 'DST'),
+    (axs[1, 1], meanlist00_E4, dst_means, r'$0^\circ$ Channel 4 Means vs DST Means', 'Channel 4', 'DST'),
 ]
 
 for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
@@ -308,7 +325,6 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
     p_val = res.pvalue
     ci_low, ci_high = res.confidence_interval(confidence_level=0.95)
 
-    # 3. Calculate linear fit and 95% confidence band
     slope, intercept = np.polyfit(x, y, 1)
     x_line = np.linspace(np.min(x), np.max(x), 100)
     y_line = slope * x_line + intercept
@@ -322,7 +338,6 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
         1/n + (x_line - np.mean(x))**2 / np.sum((x - np.mean(x))**2)
     )
 
-    # 4. Plot data, trendline, and confidence band on the current subplot (ax)
     ax.scatter(x, y, s=5, label='Data')
     ax.plot(x_line, y_line, color='b', linewidth=1.5, label='Linear Fit')
     ax.fill_between(
@@ -347,7 +362,7 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
         verticalalignment='top',
         bbox=dict(boxstyle='round', facecolor='white', alpha=0.85, edgecolor='gray')
     )
-
+#understand what the numbers mean, add units, make sure I understand what I am plotting, and why
     # 6. Keep your existing formatting
     ax.set_title(title)
     ax.minorticks_on()
@@ -395,7 +410,6 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
         1/n + (x_line - np.mean(x))**2 / np.sum((x - np.mean(x))**2)
     )
 
-    # 4. Plot data, trendline, and confidence band on the current subplot (ax)
     ax.scatter(x, y, s=5, label='Data')
     ax.plot(x_line, y_line, color='b', linewidth=1.5, label='Linear Fit')
     ax.fill_between(
@@ -407,7 +421,6 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
         label='95% CI'
     )
 
-    # 5. Add stats annotation box
     stats_text = (
         f"r value = ${r_val:.3f}$\n"
         f"95% CI: $[{ci_low:.3f}, {ci_high:.3f}]$\n"
@@ -421,7 +434,6 @@ for ax, x_raw, y_raw, title, xlabel, ylabel in plots:
         bbox=dict(boxstyle='round', facecolor='white', alpha=0.85, edgecolor='gray')
     )
 
-    # 6. Keep your existing formatting
     ax.set_title(title)
     ax.minorticks_on()
     ax.grid(which='major', linestyle='-', alpha=0.8)
