@@ -49,8 +49,20 @@ The P-value and Confidence Interval are intrinsically related by alpha. Alpha is
 
 ![Electron Precipitation Means with Mean Geomagnetic Storm Intensity Plotted from Jan 1 to Jan 31 2014](project_IIII/project_IIIIa.png)
 
+This plot depicts the 0 degree and 90 degree mean electron precipitation counts over time in the form of days in January 2014. Under both of these plots is the corresponding mean DST values for each day. For the data covered by the DST intex, major geomagnetic storms often correlate to a drop in nT below -50. Since no value of that magnitude was recorded in January 2014, any correlation found in later plots will unfortunately be somewhat weak.
 
 ![Channel Mean Correlations](project_IIII/project_IIIIb.png)
+
+In the top left plot, a moderately positive r value of 0.547 is calculated using the SciPy pearsonr script. The bounds for a 95% CI of this r value was calculated to be [0.239, 0.755]. With a P-value of 0.00146 falling well under alpha = 0.05, a probable correlation can be found.
+
+In the top right plot, an r value of 0.647 is calculated using the SciPy pearsonr script. The bounds for a 95% CI of this r value was calculated to be [0.379, 0.814]. With a P-value of 8.44*10⁻⁵ falling well under alpha = 0.05, a correlation between channels 3 and 4 of the 0-degree detector is probable.
+
+In the bottom left plot, an r value of 0.731 is calculated, and the bounds for a 95% CI of this value was calculated to be [0.509, 0.862]. With a P-value of 2.96*10⁻6 falling well under alpha = 0.05, a correlation between channels 1 and 2 of the 90-degree detector is probable.
+
+In the bottom right plot, an r value of 0.748 is calculated, and the bounds for a 95% CI of this value was calculated to be [0.535, 0.871]. With a P-value of 1.33*10⁻⁶ falling well under alpha = 0.05, a correlation between channels 3 and 4 of the 90-degree detector is probable.
+
+Since each P-value in this dataset is well under the alpha threshold, it is very probable that there is a relationship between the two channels compared against each other. An inference can be made that due to the closeness in location of the instruments, they will often be receiving similar results. 
+
 
 ![0 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIIc.png)
 
