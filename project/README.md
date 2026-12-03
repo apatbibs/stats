@@ -25,18 +25,18 @@ https://repository.library.noaa.gov/view/noaa/15751/noaa_15751_DS1.pdf
 
 Provide 1-3 plots that characterize general features of the data. These plots will be revised as you project progresses. The first version should be of what you presented the first time.
 
-![0 Degree Detector Electron Precipitation Means Over Time](project_IIII/project_IIIIa.png)
+![0 Degree Detector Electron Precipitation Means Over Time](project_IIIa.png)
 This was my first image of my first draft of my final project. It depicts the processed data from the NOAA-19 (n19) instrument aboard the POES Satellite. After realizing that I did not have enough data from the n19 instrument to perform a meaningful statistical analysis, I decided to pivot to the MetOp-02
 
 
 ![90 Degree Detector Electron Precipitation Means Over Time](project_IIII/project_IIIIb.png)
 
-![Channel Mean Correlations](project_IIIIc.png)
+![Channel Mean Correlations](project_IIII/project_IIIIc.png)
 
 
-![0 Degree Channel Mean VS DST Mean Correlation](project_IIIId.png)
+![0 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIId.png)
 
-![90 Degree Channel Mean VS DST Mean Correlation](project_IIIIe.png)
+![90 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIIe.png)
 
 # Statistical Test
 
@@ -48,7 +48,17 @@ You can use plain text for equations, e.g., y=mx+b, or LaTeX, e.g., $y=mx+b$.
 
 ## Results
 
-Present the results of your analysis. Include tables and plots.
+![0 Degree Detector Electron Precipitation Means Over Time](project_IIII/project_IIIIa.png)
+
+
+![90 Degree Detector Electron Precipitation Means Over Time](project_IIII/project_IIIIb.png)
+
+![Channel Mean Correlations](project_IIII/project_IIIIc.png)
+
+
+![0 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIId.png)
+
+![90 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIIe.png)
 
 # References
 
