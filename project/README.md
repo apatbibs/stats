@@ -78,7 +78,7 @@ Add references to any web page or paper that you read as you worked on this proj
 
 Example:
 
-* [Devore, 2000](https://iopscience.iop.org/article/10.1086/312739/pdf)
+* [Devore, 2012](Devore, J. L. (2012). Probability and statistics for engineering and the sciences (8th ed.). Brooks/Cole, Cengage Learning.)
 
 # Grading
 
