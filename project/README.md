@@ -67,7 +67,9 @@ Since each P-value in this dataset is well under the alpha threshold, it is very
 ![0 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIIc.png)
 
 
-![0 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIId.png)
+![90 Degree Channel Mean VS DST Mean Correlation](project_IIII/project_IIIId.png)
+
+Of the plots above, only channel 1 on the 0-degree detector shows any statistically significant correlation. With r-values ranging from -0.087 to -0.288, these r-values are not strong enough to make a meaningful conclusion about the correlation between the geomagnetic activity captured in the observed month’s DST index. The P-values also fall above alpha = 0.05, meaning that they cannot disprove the null hypothesis. While the negative slopes do indicate that stronger geomagnetic activity in the -nT range can lead to higher electron precipitation, the data is not strong enough to confirm that hypothesis. Perhaps if another month was used where strong geomagnetic activity is known to have occurred the data would be more conclusive.
 
 
 # References
@@ -76,7 +78,7 @@ Add references to any web page or paper that you read as you worked on this proj
 
 Example:
 
-* [Wheatland, 2000](https://iopscience.iop.org/article/10.1086/312739/pdf)
+* [Devore, 2000](https://iopscience.iop.org/article/10.1086/312739/pdf)
 
 # Grading
 
