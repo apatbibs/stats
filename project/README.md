@@ -31,6 +31,10 @@ Provide 1-3 plots that characterize general features of the data. These plots wi
 ![0 Degree Detector Electron Precipitation Means Over Time](project_IIIa.png)
 This plot depicts the processed data from the NOAA-19 (n19) instrument aboard the POES Satellite. After realizing that I did not have enough data from the n19 instrument to perform a meaningful statistical analysis, I decided to pivot to the MetOp-02
 
+![Electron Precipitation Means with Mean Geomagnetic Storm Intensity Plotted from Jan 1 to Jan 31 2014](project_IIII/project_IIIIa.png)
+
+This plot depicts the 0 degree and 90 degree mean electron precipitation counts over time in the form of days in January 2014. Under both of these plots is the corresponding mean DST values for each day. For the data covered by the DST intex, major geomagnetic storms often correlate to a drop in nT below -50. Since no value of that magnitude was recorded in January 2014, any correlation found in later plots will unfortunately be somewhat weak.
+
 # Statistical Test
 
 ## Description
@@ -43,13 +47,10 @@ You can use plain text for equations, e.g., y=mx+b, or LaTeX, e.g., $y=mx+b$.
 
 For my statistical analysis, I have set out to calculate the respective r-values, P-values, Confidence Intervals, and CI Bands for two specific cases: detecting correlation between neighboring electron channels of the 0 degree and 90 degree electron detectors and detecting correlation between mean electron precipitation and the mean deviation of horizontal magnetic field strength as depicted in the Disturbance Storm-Time index. For my r-value, I am using a Pearson correlation coefficient, the scale of which is from 0 to |r| = 1, to determine how well the data fits the best fit line. 
 From Devore, The P-value is stated to be the probability of obtaining a value of the test statistic at least as contradictory to H0 as the value calculated from the available sample, assuming that the null hypothesis is true. (p. 329) The null hypothesis is what we are trying to refute. 
-The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. An additional point of note that isn’t present on my plots is R2. Squaring the calculated r-value gives the percentage at which the variation of the data is linearly correlated. 
+The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. 
 
 ## Results
 
-![Electron Precipitation Means with Mean Geomagnetic Storm Intensity Plotted from Jan 1 to Jan 31 2014](project_IIII/project_IIIIa.png)
-
-This plot depicts the 0 degree and 90 degree mean electron precipitation counts over time in the form of days in January 2014. Under both of these plots is the corresponding mean DST values for each day. For the data covered by the DST intex, major geomagnetic storms often correlate to a drop in nT below -50. Since no value of that magnitude was recorded in January 2014, any correlation found in later plots will unfortunately be somewhat weak.
 
 ![Channel Mean Correlations](project_IIII/project_IIIIb.png)
 
