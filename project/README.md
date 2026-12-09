@@ -3,8 +3,6 @@
 
 ## Source
 
-(1-2 paragraphs) Describe where the data came. If data are on-line, provide links.
-
 The data of which I am analyzing for my final project is 62 processed electron precipitation .nc arrays from the Medium Energy Proton/Electron Detectors (MEPED) aboard the EUMETSAT MetOp Satellite. The time range of the data is over the course of the month of January 2014, and the electron precipitation data is gathered from the two angled detectors on the satellite. The base data was procured from the POES database on the NOAA Website at https://www.ncei.noaa.gov/data/poes-metop-space-environment-monitor/access/l1a/v01r00/2023/noaa15/, after which it was run through a python script to filter proton contamination and subsampled to a 16-second cadence. After 2012, the cadence for data collection was switched from a 16-second averaged count rate to 2-second averaged count rate. By subsampling, we can accurately analyze and compare each data set at the smallest interval that they both can run at. MetOp-02, the instrument I will be using, is one of 8 instruments utilized by MAPLE, the electron precipitation research project I am currently working at as a research assistant. It is being analyzed with data acquired from the Disturbance Storm Time (DST) index as provided by Dr. Weigel, which measures geomagnetic storm intensity in the unit of nanoTeslas (nT), to see if there is a plausible correlation between storm intensity and electron precipitation. 
 
 ## Interpretation
