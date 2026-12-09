@@ -12,9 +12,9 @@ The MEPED instrument aboard the MetOp satellite contains 2 proton telescopes and
 
 # Exploratory Data Analysis
 
-Provide 1-3 plots that characterize general features of the data. These plots will be revised as you project progresses. The first version should be of what you presented the first time.
 
 ![0 Degree Detector Electron Precipitation Means Over Time](project_IIIa.png)
+
 This plot depicts the processed data from the NOAA-19 (n19) instrument aboard the POES Satellite. After realizing that I did not have enough data from the n19 instrument to perform a meaningful statistical analysis, I decided to pivot to the MetOp-02
 
 ![Electron Precipitation Means with Mean Geomagnetic Storm Intensity Plotted from Jan 1 to Jan 31 2014](project_IIII/project_IIIIa.png)
@@ -30,7 +30,6 @@ From Devore, The P-value is stated to be the probability of obtaining a value of
 The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. 
 The confidence interval for r in this analysis is calculated via the equation 
 ## Results
-
 
 ![Channel Mean Correlations](project_IIII/project_IIIIb.png)
 
