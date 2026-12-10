@@ -27,7 +27,8 @@
 
   For my statistical analysis, I have set out to calculate the respective r-values, P-values, Confidence Intervals, and CI Bands for two specific cases: detecting correlation between neighboring electron channels of the 0 degree and 90 degree electron detectors and detecting correlation between mean electron precipitation and the mean deviation of horizontal magnetic field strength as depicted in the Disturbance Storm-Time index. For my r-value, I am using a Pearson correlation coefficient to determine how well the data fits the best fit line. The equation used to calculate that value is $\frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2 \sum_{i=1}^{n} (y_i - \bar{y})^2}}$ and it has a scale of 0 to |r| = 1, where the closer to 1 it is the stronger the relation between the data is. From Devore, The P-value is stated to be the probability of obtaining a value of the test statistic at least as contradictory to H0 as the value calculated from the available sample, assuming that the null hypothesis is true (Devore, 2012, p. 329). The null hypothesis is what we are trying to refute. 
   The P-value and Confidence Interval are intrinsically related by alpha. Alpha is calculated by dividing the CI percentage by 100 and subtracting the decimal from 1. If the p value is less than or equal to that alpha, the null hypothesis can be rejected, and a correlation is probable. 
-The confidence interval for r in this analysis is calculated via the equation 
+The confidence interval for r in this analysis is calculated via the equation \left[ \tanh\left( \frac{1}{2}\ln\left(\frac{1+r}{1-r}\right) - \frac{z_{\frac{\alpha}{2}}}{\sqrt{n-3}} \right), \tanh\left( \frac{1}{2}\ln\left(\frac{1+r}{1-r}\right) + \frac{z_{\frac{\alpha}{2}}}{\sqrt{n-3}} \right) \right] through Scipy.
+
 ## Results
 
 ![Channel Mean Correlations](project_IIII/project_IIIIb.png)
